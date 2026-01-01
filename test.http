@@ -1,0 +1,62 @@
+### Health Check
+GET http://localhost:3001/health
+
+###
+
+### Service Info
+GET http://localhost:3001/
+
+###
+
+### Generate Single Embedding
+POST http://localhost:3001/embed
+Content-Type: application/json
+
+{
+  "text": "A thrilling story about a hero's journey through a magical world filled with adventure."
+}
+
+###
+
+### Generate Batch Embeddings
+POST http://localhost:3001/embed/batch
+Content-Type: application/json
+
+{
+  "texts": [
+    "Solo Leveling is an action-packed manhwa",
+    "Tower of God features complex worldbuilding",
+    "Omniscient Reader's Viewpoint has a unique premise"
+  ]
+}
+
+###
+
+### Error Test - Empty Text
+POST http://localhost:3001/embed
+Content-Type: application/json
+
+{
+  "text": ""
+}
+
+###
+
+### Error Test - Text Too Long
+POST http://localhost:3001/embed
+Content-Type: application/json
+
+{
+  "text": "{{ $randomLoremText }}"
+}
+
+###
+
+### Production Endpoint (Railway)
+# Replace with your actual Railway URL
+POST https://your-service.up.railway.app/embed
+Content-Type: application/json
+
+{
+  "text": "Test from production"
+}
